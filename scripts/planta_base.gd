@@ -3,27 +3,31 @@ extends Area2D
 
 signal planta_recolhida(celula: Vector2i)
 
-enum Tipo { PRODUTORA, BLOQUEADORA, BORRIFADORA }
+enum Tipo { PRODUTORA, BLOQUEADORA, BORRIFADORA, CAIXA }
 
 @export var tipo: Tipo = Tipo.BORRIFADORA
 @export var paciencia_max: float = 100.0
 @export var intervalo_acao: float = 2.0
 @export var cena_projetil: PackedScene
 @export var energia_gerada: float = 1.5
+@export var tempo_distracao_caixa: float = 5.0
 
 var linha: int = 0
 var celula_grid: Vector2i
+var custo_pago: float = 0.0
 var paciencia_atual: float
 var gerenciador_deck: GerenciadorDeck
+var caixa_ocupada: bool = false
 
 @onready var timer_acao: Timer = $TimerAcao
 
 func _ready() -> void:
 	add_to_group("plantas")
 	paciencia_atual = paciencia_max
-	timer_acao.wait_time = intervalo_acao
-	timer_acao.timeout.connect(_executar_acao)
-	timer_acao.start()
+	if tipo == Tipo.PRODUTORA or tipo == Tipo.BORRIFADORA:
+		timer_acao.wait_time = intervalo_acao
+		timer_acao.timeout.connect(_executar_acao)
+		timer_acao.start()
 
 func _executar_acao() -> void:
 	match tipo:
@@ -43,7 +47,22 @@ func _tem_gato_na_faixa() -> bool:
 	return false
 
 func receber_mordiscada(valor: float) -> void:
+	if tipo == Tipo.CAIXA:
+		return
 	paciencia_atual -= valor
 	if paciencia_atual <= 0.0:
-		planta_recolhida.emit(celula_grid)
-		queue_free()
+		remover_planta()
+
+func ocupar_caixa() -> bool:
+	if tipo != Tipo.CAIXA or caixa_ocupada:
+		return false
+	caixa_ocupada = true
+	modulate = Color(0.8, 0.6, 0.4)
+	await get_tree().create_timer(tempo_distracao_caixa).timeout
+	if is_instance_valid(self):
+		remover_planta()
+	return true
+
+func remover_planta() -> void:
+	planta_recolhida.emit(celula_grid)
+	queue_free()

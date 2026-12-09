@@ -5,9 +5,11 @@ signal energia_alterada(atual: float, maxima: float)
 signal mao_atualizada(mao: Array[CartaPlanta], proxima: CartaPlanta)
 signal selecao_alterada(indice: int)
 
+@export var fase_noturna: bool = false
 @export var energia_inicial: float = 4.0
 @export var energia_maxima: float = 10.0
-@export var regeneracao_por_seg: float = 0.85
+@export var regeneracao_dia: float = 0.85
+@export var regeneracao_noite: float = 0.15
 @export var baralho_completo: Array[CartaPlanta] = []
 
 var energia_atual: float
@@ -20,8 +22,9 @@ func _ready() -> void:
 	_iniciar_deck()
 
 func _process(delta: float) -> void:
+	var taxa := regeneracao_noite if fase_noturna else regeneracao_dia
 	if energia_atual < energia_maxima:
-		energia_atual = minf(energia_atual + regeneracao_por_seg * delta, energia_maxima)
+		energia_atual = minf(energia_atual + taxa * delta, energia_maxima)
 		energia_alterada.emit(energia_atual, energia_maxima)
 
 func _iniciar_deck() -> void:
@@ -32,7 +35,7 @@ func _iniciar_deck() -> void:
 	mao_atualizada.emit(mao_atual, _obter_proxima())
 
 func selecionar_carta(indice: int) -> void:
-	if indice < 0 or indice >= mao_atual.size():
+	if indice < 0 or indice >= mao_atual.size() or indice == indice_selecionado:
 		indice_selecionado = -1
 	else:
 		indice_selecionado = indice
@@ -48,7 +51,6 @@ func tentar_jogar_carta_selecionada() -> CartaPlanta:
 	energia_atual -= carta.custo
 	energia_alterada.emit(energia_atual, energia_maxima)
 	
-	# Rotaciona o baralho estilo Clash Royale
 	fila_compra.append(carta)
 	mao_atual[indice_selecionado] = fila_compra.pop_front()
 	indice_selecionado = -1

@@ -2,6 +2,7 @@ class_name SpawnerOndas
 extends Node
 
 signal fase_vencida
+signal progresso_onda_alterado(resolvidos: int, total: int)
 
 @export var arena: ArenaGrid
 @export var cenas_gatos: Array[PackedScene] = []
@@ -18,6 +19,7 @@ func _ready() -> void:
 	timer.timeout.connect(_spawnar_gato)
 	add_child(timer)
 	timer.start()
+	progresso_onda_alterado.emit(0, total_gatos_onda)
 
 func _spawnar_gato() -> void:
 	if gatos_spawnados >= total_gatos_onda or cenas_gatos.is_empty():
@@ -39,5 +41,6 @@ func _spawnar_gato() -> void:
 
 func _on_gato_resolvido() -> void:
 	gatos_finalizados += 1
+	progresso_onda_alterado.emit(gatos_finalizados, total_gatos_onda)
 	if gatos_finalizados >= total_gatos_onda:
 		fase_vencida.emit()

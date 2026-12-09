@@ -7,11 +7,13 @@ signal gato_chegou_nos_vasos
 @export var velocidade: float = 42.0
 @export var distracao_max: float = 100.0
 @export var poder_mordiscar: float = 18.0
-@export var imune_vento: bool = false
+@export var pode_pular: bool = false
 
 var linha: int = 0
 var distracao_atual: float = 0.0
 var satisfeito: bool = false
+var ja_pulou: bool = false
+var preso_na_caixa: bool = false
 var planta_alvo: PlantaBase = null
 
 func _ready() -> void:
@@ -21,11 +23,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if satisfeito:
-		# Sai ronronando de volta para fora da tela
 		position.x += velocidade * 1.6 * delta
 		if position.x > 1350.0:
 			gato_saiu_feliz.emit()
 			queue_free()
+		return
+	
+	if preso_na_caixa:
 		return
 	
 	if is_instance_valid(planta_alvo):
@@ -46,16 +50,39 @@ func receber_distracao(valor: float) -> void:
 
 func _ficar_satisfeito() -> void:
 	satisfeito = true
+	preso_na_caixa = false
 	planta_alvo = null
 	set_deferred("monitoring", false)
 	set_deferred("monitorable", false)
-	# Feedback visual temporário: vira de costas e ganha tom rosado/sonolento
 	$Sprite2D.flip_h = true
 	modulate = Color(1.0, 0.85, 0.95)
 
 func _on_area_entered(area: Area2D) -> void:
-	if not satisfeito and area is PlantaBase and area.linha == linha:
+	if satisfeito or preso_na_caixa:
+		return
+	if area is PlantaBase and area.linha == linha:
+		# Se for caixa de papelão disponível, o gato entra nela
+		if area.tipo == PlantaBase.Tipo.CAIXA and not area.caixa_ocupada:
+			area.ocupar_caixa()
+			preso_na_caixa = true
+			await get_tree().create_timer(area.tempo_distracao_caixa).timeout
+			if is_instance_valid(self) and not satisfeito:
+				preso_na_caixa = false
+				receber_distracao(distracao_max * 0.4) # Sai da caixa já meio distraído
+			return
+		
+		# Se for gato acrobata e ainda não pulou, salta por cima da planta
+		if pode_pular and not ja_pulou:
+			ja_pulou = true
+			_executar_pulo()
+			return
+		
 		planta_alvo = area
+
+func _executar_pulo() -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "position", position + Vector2(-96.0, -28.0), 0.2)
+	tween.tween_property(self, "position", position + Vector2(-96.0, 0.0), 0.2)
 
 func _on_area_exited(area: Area2D) -> void:
 	if area == planta_alvo:

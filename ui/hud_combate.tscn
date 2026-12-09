@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://d0xltcs8rtn13"]
+
+[ext_resource type="Script" uid="uid://bp5203hnll0wr" path="res://scripts/hud_combate.gd" id="1_rf6p1"]
+
+[node name="HUDCombate" type="CanvasLayer" unique_id=1526330910]
+process_mode = 3
+script = ExtResource("1_rf6p1")
+
+[node name="PainelSuperior" type="PanelContainer" parent="." unique_id=507047045]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 27.0
+grow_horizontal = 2
+
+[node name="HBox" type="HBoxContainer" parent="PainelSuperior" unique_id=1491915869]
+layout_mode = 2
+
+[node name="BarraEnergia" type="ProgressBar" parent="PainelSuperior/HBox" unique_id=172613809]
+custom_minimum_size = Vector2(220, 24)
+layout_mode = 2
+show_percentage = false
+
+[node name="LabelEnergia" type="Label" parent="PainelSuperior/HBox" unique_id=1418160645]
+layout_mode = 2
+
+[node name="LabelOnda" type="Label" parent="PainelSuperior/HBox" unique_id=697992223]
+layout_mode = 2
+
+[node name="PainelInferior" type="PanelContainer" parent="." unique_id=1529520721]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PainelInferior" unique_id=1607577688]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PainelInferior/HBoxContainer" unique_id=1902858350]
+layout_mode = 2
+
+[node name="Carta1" type="Button" parent="PainelInferior/HBoxContainer/HBoxContainer" unique_id=1788111666]
+custom_minimum_size = Vector2(140, 64)
+layout_mode = 2
+
+[node name="Carta2" type="Button" parent="PainelInferior/HBoxContainer/HBoxContainer" unique_id=1187574267]
+custom_minimum_size = Vector2(140, 64)
+layout_mode = 2
+
+[node name="Carta3" type="Button" parent="PainelInferior/HBoxContainer/HBoxContainer" unique_id=1161609375]
+custom_minimum_size = Vector2(140, 64)
+layout_mode = 2
+
+[node name="Carta4" type="Button" parent="PainelInferior/HBoxContainer/HBoxContainer" unique_id=721041706]
+custom_minimum_size = Vector2(140, 64)
+layout_mode = 2
+
+[node name="LabelProxima" type="Label" parent="PainelInferior/HBoxContainer" unique_id=2127371253]
+layout_mode = 2
+
+[node name="LabelRegador" type="Label" parent="PainelInferior/HBoxContainer" unique_id=1475994140]
+layout_mode = 2
+text = "Botão Direito: Recolher (+50% energia)"
+
+[node name="PainelFim" type="PanelContainer" parent="." unique_id=1844745017]
+custom_minimum_size = Vector2(420, 200)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -23.5
+offset_right = 20.0
+offset_bottom = 23.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="PainelFim" unique_id=308533336]
+layout_mode = 2
+
+[node name="LabelResultado" type="Label" parent="PainelFim/VBox" unique_id=1477051799]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="BtnProxima" type="Button" parent="PainelFim/VBox" unique_id=450945602]
+layout_mode = 2
+text = "Próxima Fase"
+
+[node name="BtnReiniciar" type="Button" parent="PainelFim/VBox" unique_id=1095649953]
+layout_mode = 2
+text = "Tentar Novamente"
