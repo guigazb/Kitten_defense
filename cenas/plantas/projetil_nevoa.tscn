@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://yxulhlrd6exm"]
+
+[ext_resource type="Script" uid="uid://naj8qtfpm2px" path="res://scripts/projetil_nevoa.gd" id="1_8xup6"]
+[ext_resource type="Texture2D" uid="uid://dquem80dwh15j" path="res://assets/icon.svg" id="2_11pey"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_24lyk"]
+radius = 16.03122
+
+[node name="ProjetilNevoa" type="Area2D" unique_id=1634889997]
+script = ExtResource("1_8xup6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2127329973]
+position = Vector2(286, 289)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_11pey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=164277564]
+position = Vector2(286, 289)
+shape = SubResource("CircleShape2D_24lyk")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CartaPlanta" format=3 uid="uid://tvwfyafeqfqr"]
+
+[ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="1_8nckf"]
+[ext_resource type="PackedScene" uid="uid://b5uyf0nhpe2ct" path="res://cenas/plantas/girassol.tscn" id="1_t887r"]
+
+[resource]
+script = ExtResource("1_8nckf")
+nome = "Girassol"
+cena_planta = ExtResource("1_t887r")
+metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

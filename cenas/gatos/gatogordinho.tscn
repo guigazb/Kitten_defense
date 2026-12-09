@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dckxm6vld0di7"]
+
+[ext_resource type="PackedScene" uid="uid://dh01p24fxvxq2" path="res://cenas/gatos/gatobase.tscn" id="1_q50aa"]
+
+[node name="Gatobase" unique_id=262742121 instance=ExtResource("1_q50aa")]
+distracao_max = 250.0
+imune_vento = true

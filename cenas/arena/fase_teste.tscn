@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b5qhi1ggcckrq"]
+
+[ext_resource type="Script" uid="uid://dpb02lvwqcxd3" path="res://scripts/gerenciador_deck.gd" id="1_0njrn"]
+[ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="2_ltutg"]
+[ext_resource type="Resource" uid="uid://cek537c84is6d" path="res://dados/carta_girassol2.tres" id="3_664ls"]
+[ext_resource type="Resource" uid="uid://cq2yuc8rdoms5" path="res://dados/carta_girassol3.tres" id="4_7vb7p"]
+[ext_resource type="Resource" uid="uid://cu6gnw5al0o1" path="res://dados/carta_girassol4.tres" id="5_t5swt"]
+[ext_resource type="Resource" uid="uid://csvwnicneqgpg" path="res://dados/carta_girassol5.tres" id="6_1vvge"]
+[ext_resource type="Resource" uid="uid://tvwfyafeqfqr" path="res://dados/carta_girassol.tres" id="7_hw0r2"]
+[ext_resource type="Script" uid="uid://mtelvpk2wlam" path="res://scripts/spawner_ondas.gd" id="8_dpbc7"]
+[ext_resource type="PackedScene" uid="uid://dh01p24fxvxq2" path="res://cenas/gatos/gatobase.tscn" id="9_vap7n"]
+[ext_resource type="Script" uid="uid://b63ph1d5arkpd" path="res://scripts/arena_grid.gd" id="10_no7f6"]
+
+[node name="FaseTeste" type="Node2D" unique_id=1106611371]
+
+[node name="GerenciadorDeck" type="Node" parent="." unique_id=121169071]
+script = ExtResource("1_0njrn")
+baralho_completo = Array[ExtResource("2_ltutg")]([ExtResource("3_664ls"), ExtResource("4_7vb7p"), ExtResource("5_t5swt"), ExtResource("6_1vvge"), ExtResource("7_hw0r2")])
+
+[node name="SpawnerOndas" type="Node" parent="." unique_id=1690295914 node_paths=PackedStringArray("arena")]
+script = ExtResource("8_dpbc7")
+arena = NodePath("../ArenaGrid")
+cenas_gatos = Array[PackedScene]([ExtResource("9_vap7n")])
+
+[node name="ArenaGrid" type="Node2D" parent="." unique_id=559000971 node_paths=PackedStringArray("gerenciador_deck")]
+position = Vector2(160, 100)
+script = ExtResource("10_no7f6")
+gerenciador_deck = NodePath("../GerenciadorDeck")

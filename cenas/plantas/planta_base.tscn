@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dk1v5v8taegw6"]
+
+[ext_resource type="Script" uid="uid://cnns1qrprqjsu" path="res://scripts/planta_base.gd" id="1_i1skg"]
+[ext_resource type="Texture2D" uid="uid://dquem80dwh15j" path="res://assets/icon.svg" id="2_00hif"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24lyk"]
+size = Vector2(78, 79)
+
+[node name="PlantaBase" type="Area2D" unique_id=2094483250]
+script = ExtResource("1_i1skg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=557895105]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_00hif")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1318260874]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_24lyk")
+
+[node name="TimerAcao" type="Timer" parent="." unique_id=739676482]

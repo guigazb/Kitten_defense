@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dh01p24fxvxq2"]
+
+[ext_resource type="Script" uid="uid://cfprtg56wunp5" path="res://scripts/gato_base.gd" id="1_3bsqo"]
+[ext_resource type="Texture2D" uid="uid://dquem80dwh15j" path="res://assets/icon.svg" id="2_p26gm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24lyk"]
+size = Vector2(76, 79)
+
+[node name="Gatobase" type="Area2D" unique_id=262742121]
+script = ExtResource("1_3bsqo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1806870203]
+modulate = Color(0.9751093, 0.5932055, 0.2233648, 1)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_p26gm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1501148381]
+position = Vector2(1, -1.5)
+shape = SubResource("RectangleShape2D_24lyk")

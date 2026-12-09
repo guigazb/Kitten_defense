@@ -1,0 +1,13 @@
+# Cache e arquivos temporários da Godot 4+
+.godot/
+
+# Traduções binárias geradas automaticamente
+*.translation
+
+# Credenciais de exportação (caso apareçam na raiz)
+export_credentials.cfg
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
