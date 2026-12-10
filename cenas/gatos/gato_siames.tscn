@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://45gqp6dusccm"]
+
+[ext_resource type="PackedScene" uid="uid://dh01p24fxvxq2" path="res://cenas/gatos/gatobase.tscn" id="1_urqrv"]
+
+[node name="Gatobase" unique_id=262742121 instance=ExtResource("1_urqrv")]
+velocidade = 55.0
+pode_pular = true
+
+[node name="Sprite2D" parent="." index="0" unique_id=1806870203]
+modulate = Color(0.7882353, 0.3882353, 0.043137256, 1)

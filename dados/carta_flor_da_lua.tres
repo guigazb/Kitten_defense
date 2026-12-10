@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CartaPlanta" format=3 uid="uid://dbiov354kkjwl"]
+
+[ext_resource type="PackedScene" uid="uid://b7dsbnkfyjfw2" path="res://cenas/plantas/flor_da_lua.tscn" id="1_osk5p"]
+[ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="2_royre"]
+
+[resource]
+script = ExtResource("2_royre")
+nome = "Flor da Lua"
+custo = 1.0
+cena_planta = ExtResource("1_osk5p")
+metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

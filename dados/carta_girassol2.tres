@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="CartaPlanta" format=3 uid="uid://cek537c84is6d"]
+[gd_resource type="Resource" script_class="CartaPlanta" format=3 uid="uid://cu6gnw5al0o1"]
 
-[ext_resource type="PackedScene" uid="uid://cg2x84uejjhs" path="res://cenas/plantas/babosa.tscn" id="1_i5git"]
+[ext_resource type="PackedScene" uid="uid://b5uyf0nhpe2ct" path="res://cenas/plantas/girassol.tscn" id="1_i5git"]
 [ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="1_q2lev"]
 
 [resource]
 script = ExtResource("1_q2lev")
-nome = "plantaplanta"
+nome = "Girassol"
 cena_planta = ExtResource("1_i5git")
 metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

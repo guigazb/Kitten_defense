@@ -35,32 +35,32 @@ offset_top = -23.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PainelInferior" unique_id=1607577688]
+[node name="HBox" type="HBoxContainer" parent="PainelInferior" unique_id=1607577688]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PainelInferior/HBoxContainer" unique_id=1902858350]
+[node name="CartasMao" type="HBoxContainer" parent="PainelInferior/HBox" unique_id=1902858350]
 layout_mode = 2
 
-[node name="Carta1" type="Button" parent="PainelInferior/HBoxContainer/HBoxContainer" unique_id=1788111666]
+[node name="Carta1" type="Button" parent="PainelInferior/HBox/CartasMao" unique_id=1788111666]
 custom_minimum_size = Vector2(140, 64)
 layout_mode = 2
 
-[node name="Carta2" type="Button" parent="PainelInferior/HBoxContainer/HBoxContainer" unique_id=1187574267]
+[node name="Carta2" type="Button" parent="PainelInferior/HBox/CartasMao" unique_id=1187574267]
 custom_minimum_size = Vector2(140, 64)
 layout_mode = 2
 
-[node name="Carta3" type="Button" parent="PainelInferior/HBoxContainer/HBoxContainer" unique_id=1161609375]
+[node name="Carta3" type="Button" parent="PainelInferior/HBox/CartasMao" unique_id=1161609375]
 custom_minimum_size = Vector2(140, 64)
 layout_mode = 2
 
-[node name="Carta4" type="Button" parent="PainelInferior/HBoxContainer/HBoxContainer" unique_id=721041706]
+[node name="Carta4" type="Button" parent="PainelInferior/HBox/CartasMao" unique_id=721041706]
 custom_minimum_size = Vector2(140, 64)
 layout_mode = 2
 
-[node name="LabelProxima" type="Label" parent="PainelInferior/HBoxContainer" unique_id=2127371253]
+[node name="LabelProxima" type="Label" parent="PainelInferior/HBox" unique_id=2127371253]
 layout_mode = 2
 
-[node name="LabelRegador" type="Label" parent="PainelInferior/HBoxContainer" unique_id=1475994140]
+[node name="DicaRegador" type="Label" parent="PainelInferior/HBox" unique_id=1475994140]
 layout_mode = 2
 text = "Botão Direito: Recolher (+50% energia)"
 
