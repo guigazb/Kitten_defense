@@ -37,7 +37,7 @@ func _executar_acao() -> void:
 		Tipo.BORRIFADORA:
 			if _tem_gato_na_faixa() and cena_projetil:
 				var proj := cena_projetil.instantiate()
-				proj.global_position = global_position + Vector2(24, 0)
+				proj.position = position + Vector2(24, 0)
 				get_parent().add_child(proj)
 
 func _tem_gato_na_faixa() -> bool:
