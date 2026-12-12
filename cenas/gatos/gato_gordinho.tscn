@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dckxm6vld0di7"]
+
+[ext_resource type="PackedScene" uid="uid://dh01p24fxvxq2" path="res://cenas/gatos/gatobase.tscn" id="1_q50aa"]
+
+[node name="GatoGordinho" unique_id=262742121 instance=ExtResource("1_q50aa")]
+velocidade = 24.0
+distracao_max = 260.0
+poder_mordiscar = 25.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=1806870203]
+modulate = Color(1, 0.7019608, 0.2784314, 1)
+scale = Vector2(0.85, 0.85)

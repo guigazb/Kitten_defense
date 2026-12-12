@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CartaPlanta" format=3 uid="uid://bivv53svwue7n"]
+
+[ext_resource type="PackedScene" uid="uid://c5akni8ageyyu" path="res://cenas/plantas/caixa_papelao.tscn" id="1_qvnbp"]
+[ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="2_w2u5b"]
+
+[resource]
+script = ExtResource("2_w2u5b")
+nome = "Caixa Papelão"
+custo = 1.0
+cena_planta = ExtResource("1_qvnbp")
+metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

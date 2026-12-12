@@ -15,9 +15,13 @@ var satisfeito: bool = false
 var ja_pulou: bool = false
 var preso_na_caixa: bool = false
 var planta_alvo: PlantaBase = null
+var escala_original: Vector2 = Vector2.ONE
+
+@onready var sprite: Sprite2D = $Sprite2D
 
 func _ready() -> void:
 	add_to_group("gatos")
+	escala_original = sprite.scale
 	area_entered.connect(_on_area_entered)
 	area_exited.connect(_on_area_exited)
 
@@ -45,8 +49,17 @@ func receber_distracao(valor: float) -> void:
 	if satisfeito:
 		return
 	distracao_atual += valor
+	_animar_acerto()
 	if distracao_atual >= distracao_max:
 		_ficar_satisfeito()
+
+func _animar_acerto() -> void:
+	var tween := create_tween().set_parallel(true)
+	sprite.modulate = Color(1.4, 1.9, 2.2)
+	sprite.scale = escala_original * Vector2(1.15, 0.88)
+	tween.tween_property(sprite, "modulate", Color.WHITE, 0.16)
+	tween.tween_property(sprite, "scale", escala_original, 0.16)
+	$CPUParticles2D.restart()
 
 func _ficar_satisfeito() -> void:
 	satisfeito = true
@@ -54,24 +67,22 @@ func _ficar_satisfeito() -> void:
 	planta_alvo = null
 	set_deferred("monitoring", false)
 	set_deferred("monitorable", false)
-	$Sprite2D.flip_h = true
+	sprite.flip_h = true
 	modulate = Color(1.0, 0.85, 0.95)
 
 func _on_area_entered(area: Area2D) -> void:
 	if satisfeito or preso_na_caixa:
 		return
 	if area is PlantaBase and area.linha == linha:
-		# Se for caixa de papelão disponível, o gato entra nela
 		if area.tipo == PlantaBase.Tipo.CAIXA and not area.caixa_ocupada:
 			area.ocupar_caixa()
 			preso_na_caixa = true
 			await get_tree().create_timer(area.tempo_distracao_caixa).timeout
 			if is_instance_valid(self) and not satisfeito:
 				preso_na_caixa = false
-				receber_distracao(distracao_max * 0.4) # Sai da caixa já meio distraído
+				receber_distracao(distracao_max * 0.4)
 			return
 		
-		# Se for gato acrobata e ainda não pulou, salta por cima da planta
 		if pode_pular and not ja_pulou:
 			ja_pulou = true
 			_executar_pulo()

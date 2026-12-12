@@ -17,3 +17,11 @@ texture = ExtResource("2_p26gm")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1501148381]
 position = Vector2(1, -1.5)
 shape = SubResource("RectangleShape2D_24lyk")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=578657735]
+emitting = false
+lifetime = 0.35000000000000003
+one_shot = true
+explosiveness = 0.9
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0

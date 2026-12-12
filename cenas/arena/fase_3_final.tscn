@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bqrih02vlpo5b"]
+
+[ext_resource type="Script" uid="uid://dpb02lvwqcxd3" path="res://scripts/gerenciador_deck.gd" id="1_idbk4"]
+[ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="2_6ibhv"]
+[ext_resource type="Resource" uid="uid://cek537c84is6d" path="res://dados/carta_babosa.tres" id="3_k34lq"]
+[ext_resource type="Resource" uid="uid://cq2yuc8rdoms5" path="res://dados/carta_hortela.tres" id="4_mli2s"]
+[ext_resource type="Resource" uid="uid://dbiov354kkjwl" path="res://dados/carta_flor_da_lua.tres" id="4_tfvan"]
+[ext_resource type="Resource" uid="uid://csoi1rrf42fe0" path="res://dados/carta_caixa.tres" id="7_7pi1q"]
+[ext_resource type="Resource" uid="uid://tvwfyafeqfqr" path="res://dados/carta_girassol.tres" id="7_10bwp"]
+[ext_resource type="Script" uid="uid://mtelvpk2wlam" path="res://scripts/spawner_ondas.gd" id="8_eua5m"]
+[ext_resource type="PackedScene" uid="uid://dh01p24fxvxq2" path="res://cenas/gatos/gatobase.tscn" id="9_tgix1"]
+[ext_resource type="Script" uid="uid://b63ph1d5arkpd" path="res://scripts/arena_grid.gd" id="10_mpnqq"]
+[ext_resource type="PackedScene" uid="uid://45gqp6dusccm" path="res://cenas/gatos/gato_siames.tscn" id="10_p1pw5"]
+[ext_resource type="PackedScene" uid="uid://dckxm6vld0di7" path="res://cenas/gatos/gato_gordinho.tscn" id="11_ae5nt"]
+[ext_resource type="PackedScene" uid="uid://d0xltcs8rtn13" path="res://ui/hud_combate.tscn" id="13_48w7d"]
+
+[node name="Fase3Final" type="Node2D" unique_id=1106611371]
+
+[node name="GerenciadorDeck" type="Node" parent="." unique_id=121169071]
+script = ExtResource("1_idbk4")
+energia_inicial = 5.0
+baralho_completo = Array[ExtResource("2_6ibhv")]([ExtResource("7_10bwp"), ExtResource("4_tfvan"), ExtResource("4_mli2s"), ExtResource("4_mli2s"), ExtResource("3_k34lq"), ExtResource("7_7pi1q")])
+
+[node name="SpawnerOndas" type="Node" parent="." unique_id=1690295914 node_paths=PackedStringArray("arena")]
+script = ExtResource("8_eua5m")
+arena = NodePath("../ArenaGrid")
+cenas_gatos = Array[PackedScene]([ExtResource("9_tgix1"), ExtResource("10_p1pw5"), ExtResource("11_ae5nt")])
+total_gatos_onda = 20
+intervalo_spawn = 3.2
+
+[node name="ArenaGrid" type="Node2D" parent="." unique_id=559000971 node_paths=PackedStringArray("gerenciador_deck")]
+position = Vector2(160, 100)
+script = ExtResource("10_mpnqq")
+gerenciador_deck = NodePath("../GerenciadorDeck")
+
+[node name="HUDCombate" parent="." unique_id=1526330910 node_paths=PackedStringArray("gerenciador_deck", "spawner_ondas", "arena_grid") instance=ExtResource("13_48w7d")]
+gerenciador_deck = NodePath("../GerenciadorDeck")
+spawner_ondas = NodePath("../SpawnerOndas")
+arena_grid = NodePath("../ArenaGrid")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1297386275]
+color = Color(1, 0.84705883, 0.69411767, 1)

@@ -5,6 +5,6 @@
 
 [resource]
 script = ExtResource("1_q2lev")
-nome = "plantaplanta"
+nome = "Babosa"
 cena_planta = ExtResource("1_i5git")
 metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

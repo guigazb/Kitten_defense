@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dk1v5v8taegw6" path="res://cenas/plantas/planta_base.tscn" id="1_wmbkj"]
 
-[node name="PlantaBase" unique_id=2094483250 instance=ExtResource("1_wmbkj")]
+[node name="Babosa" unique_id=2094483250 instance=ExtResource("1_wmbkj")]
 modulate = Color(0.10664169, 0.5690717, 9.62615e-07, 1)
 tipo = 1
-paciencia_max = 300.0
+paciencia_max = 320.0

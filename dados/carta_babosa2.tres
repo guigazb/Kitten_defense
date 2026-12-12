@@ -6,6 +6,5 @@
 [resource]
 script = ExtResource("1_wcmvc")
 nome = "babosa"
-custo = 1.0
 cena_planta = ExtResource("1_sefni")
 metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

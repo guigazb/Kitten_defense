@@ -5,8 +5,7 @@
 [ext_resource type="Resource" uid="uid://cek537c84is6d" path="res://dados/carta_babosa.tres" id="3_mqnjp"]
 [ext_resource type="Resource" uid="uid://cq2yuc8rdoms5" path="res://dados/carta_hortela.tres" id="4_2ek16"]
 [ext_resource type="Resource" uid="uid://dbiov354kkjwl" path="res://dados/carta_flor_da_lua.tres" id="5_2ek16"]
-[ext_resource type="Resource" uid="uid://csvwnicneqgpg" path="res://dados/carta_babosa2.tres" id="6_putxq"]
-[ext_resource type="Resource" uid="uid://tvwfyafeqfqr" path="res://dados/carta_girassol.tres" id="7_us84b"]
+[ext_resource type="Resource" uid="uid://bivv53svwue7n" path="res://dados/carta_caixa2.tres" id="6_mqnjp"]
 [ext_resource type="Resource" uid="uid://csoi1rrf42fe0" path="res://dados/carta_caixa.tres" id="8_hmcvs"]
 [ext_resource type="Script" uid="uid://mtelvpk2wlam" path="res://scripts/spawner_ondas.gd" id="8_ull4k"]
 [ext_resource type="PackedScene" uid="uid://dh01p24fxvxq2" path="res://cenas/gatos/gatobase.tscn" id="9_toacc"]
@@ -14,17 +13,20 @@
 [ext_resource type="PackedScene" uid="uid://45gqp6dusccm" path="res://cenas/gatos/gato_siames.tscn" id="11_putxq"]
 [ext_resource type="PackedScene" uid="uid://d0xltcs8rtn13" path="res://ui/hud_combate.tscn" id="13_us84b"]
 
-[node name="FaseTeste" type="Node2D" unique_id=1106611371]
+[node name="Fase2Noite" type="Node2D" unique_id=1106611371]
 
 [node name="GerenciadorDeck" type="Node" parent="." unique_id=121169071]
 script = ExtResource("1_22wqb")
 fase_noturna = true
-baralho_completo = Array[ExtResource("2_wdmfu")]([ExtResource("3_mqnjp"), ExtResource("4_2ek16"), ExtResource("5_2ek16"), ExtResource("6_putxq"), ExtResource("7_us84b"), ExtResource("8_hmcvs"), ExtResource("5_2ek16")])
+energia_inicial = 3.0
+baralho_completo = Array[ExtResource("2_wdmfu")]([ExtResource("3_mqnjp"), ExtResource("4_2ek16"), ExtResource("5_2ek16"), ExtResource("5_2ek16"), ExtResource("6_mqnjp"), ExtResource("8_hmcvs")])
 
 [node name="SpawnerOndas" type="Node" parent="." unique_id=1690295914 node_paths=PackedStringArray("arena")]
 script = ExtResource("8_ull4k")
 arena = NodePath("../ArenaGrid")
-cenas_gatos = Array[PackedScene]([ExtResource("9_toacc"), ExtResource("11_putxq")])
+cenas_gatos = Array[PackedScene]([ExtResource("9_toacc"), ExtResource("11_putxq"), ExtResource("11_putxq")])
+total_gatos_onda = 14
+intervalo_spawn = 4.2
 
 [node name="ArenaGrid" type="Node2D" parent="." unique_id=559000971 node_paths=PackedStringArray("gerenciador_deck")]
 position = Vector2(160, 100)
@@ -38,3 +40,4 @@ color = Color(0.47058824, 0.5176471, 0.72156864, 1)
 gerenciador_deck = NodePath("../GerenciadorDeck")
 spawner_ondas = NodePath("../SpawnerOndas")
 arena_grid = NodePath("../ArenaGrid")
+proxima_fase_caminho = "uid://bqrih02vlpo5b"

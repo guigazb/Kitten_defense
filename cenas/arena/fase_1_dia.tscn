@@ -5,24 +5,25 @@
 [ext_resource type="Resource" uid="uid://cek537c84is6d" path="res://dados/carta_babosa.tres" id="3_kbv8d"]
 [ext_resource type="Resource" uid="uid://cq2yuc8rdoms5" path="res://dados/carta_hortela.tres" id="4_165e4"]
 [ext_resource type="Resource" uid="uid://cu6gnw5al0o1" path="res://dados/carta_girassol2.tres" id="5_icwy3"]
-[ext_resource type="Resource" uid="uid://csvwnicneqgpg" path="res://dados/carta_babosa2.tres" id="6_fvub8"]
 [ext_resource type="Resource" uid="uid://tvwfyafeqfqr" path="res://dados/carta_girassol.tres" id="7_7tauu"]
 [ext_resource type="Script" uid="uid://mtelvpk2wlam" path="res://scripts/spawner_ondas.gd" id="8_a622g"]
+[ext_resource type="PackedScene" uid="uid://dckxm6vld0di7" path="res://cenas/gatos/gato_gordinho.tscn" id="9_eitev"]
 [ext_resource type="PackedScene" uid="uid://dh01p24fxvxq2" path="res://cenas/gatos/gatobase.tscn" id="9_u46a3"]
 [ext_resource type="Script" uid="uid://b63ph1d5arkpd" path="res://scripts/arena_grid.gd" id="10_fjqrf"]
 [ext_resource type="PackedScene" uid="uid://d0xltcs8rtn13" path="res://ui/hud_combate.tscn" id="11_tkqq5"]
 
-[node name="FaseTeste" type="Node2D" unique_id=1106611371]
+[node name="Fase1Dia" type="Node2D" unique_id=1106611371]
 
 [node name="GerenciadorDeck" type="Node" parent="." unique_id=121169071]
 script = ExtResource("1_c30t7")
-baralho_completo = Array[ExtResource("2_diuq3")]([ExtResource("3_kbv8d"), ExtResource("4_165e4"), ExtResource("5_icwy3"), ExtResource("6_fvub8"), ExtResource("7_7tauu")])
+baralho_completo = Array[ExtResource("2_diuq3")]([ExtResource("3_kbv8d"), ExtResource("4_165e4"), ExtResource("5_icwy3"), ExtResource("4_165e4"), ExtResource("7_7tauu")])
 
 [node name="SpawnerOndas" type="Node" parent="." unique_id=1690295914 node_paths=PackedStringArray("arena")]
 script = ExtResource("8_a622g")
 arena = NodePath("../ArenaGrid")
-cenas_gatos = Array[PackedScene]([ExtResource("9_u46a3")])
+cenas_gatos = Array[PackedScene]([ExtResource("9_u46a3"), ExtResource("9_u46a3"), ExtResource("9_eitev")])
 total_gatos_onda = 10
+intervalo_spawn = 5.0
 
 [node name="ArenaGrid" type="Node2D" parent="." unique_id=559000971 node_paths=PackedStringArray("gerenciador_deck")]
 position = Vector2(160, 100)
