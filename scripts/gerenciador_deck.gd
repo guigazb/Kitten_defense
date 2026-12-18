@@ -39,6 +39,7 @@ func selecionar_carta(indice: int) -> void:
 		indice_selecionado = -1
 	else:
 		indice_selecionado = indice
+		$SomSelecao.play()
 	selecao_alterada.emit(indice_selecionado)
 
 func tentar_jogar_carta_selecionada() -> CartaPlanta:
@@ -46,6 +47,7 @@ func tentar_jogar_carta_selecionada() -> CartaPlanta:
 		return null
 	var carta := mao_atual[indice_selecionado]
 	if energia_atual < carta.custo:
+		$SemEnergia.play()
 		return null
 	
 	energia_atual -= carta.custo

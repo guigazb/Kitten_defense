@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cfprtg56wunp5" path="res://scripts/gato_base.gd" id="1_3bsqo"]
 [ext_resource type="Texture2D" uid="uid://dquem80dwh15j" path="res://assets/icon.svg" id="2_p26gm"]
+[ext_resource type="AudioStream" uid="uid://d0jbf4ficru8b" path="res://audio/sfx/miado.wav" id="3_pduop"]
+[ext_resource type="AudioStream" uid="uid://cr88yx3w2v478" path="res://audio/sfx/ronronar.wav" id="4_iixt2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_24lyk"]
 size = Vector2(76, 79)
@@ -25,3 +27,9 @@ one_shot = true
 explosiveness = 0.9
 initial_velocity_min = 40.0
 initial_velocity_max = 90.0
+
+[node name="SomMiado" type="AudioStreamPlayer" parent="." unique_id=133756324]
+stream = ExtResource("3_pduop")
+
+[node name="SomRonron" type="AudioStreamPlayer" parent="." unique_id=798268899]
+stream = ExtResource("4_iixt2")

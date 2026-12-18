@@ -63,12 +63,14 @@ func _on_progresso_onda(resolvidos: int, total: int) -> void:
 func _on_fase_vencida() -> void:
 	get_tree().paused = true
 	painel_fim.visible = true
+	$SomWin.play()
 	label_resultado.text = "Fase Concluída! Todos os gatinhos tiraram uma soneca!"
 	btn_proxima.visible = proxima_fase_caminho != ""
 
 func _on_derrota() -> void:
 	get_tree().paused = true
 	painel_fim.visible = true
+	$SomLose.play()
 	label_resultado.text = "Oh não! Um gatinho mordiscou seus vasos!"
 	btn_proxima.visible = false
 

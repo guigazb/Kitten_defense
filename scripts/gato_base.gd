@@ -24,6 +24,7 @@ func _ready() -> void:
 	escala_original = sprite.scale
 	area_entered.connect(_on_area_entered)
 	area_exited.connect(_on_area_exited)
+	$SomMiado.play()
 
 func _physics_process(delta: float) -> void:
 	if satisfeito:
@@ -69,6 +70,7 @@ func _ficar_satisfeito() -> void:
 	set_deferred("monitorable", false)
 	sprite.flip_h = true
 	modulate = Color(1.0, 0.85, 0.95)
+	$SomRonron.play()
 
 func _on_area_entered(area: Area2D) -> void:
 	if satisfeito or preso_na_caixa:

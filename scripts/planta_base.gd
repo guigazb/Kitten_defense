@@ -36,6 +36,7 @@ func _executar_acao() -> void:
 				gerenciador_deck.adicionar_energia(energia_gerada)
 		Tipo.BORRIFADORA:
 			if _tem_gato_na_faixa() and cena_projetil:
+				$SomBorrifador.play()
 				var proj := cena_projetil.instantiate()
 				proj.position = position + Vector2(24, 0)
 				get_parent().add_child(proj)
@@ -51,6 +52,7 @@ func receber_mordiscada(valor: float) -> void:
 		return
 	paciencia_atual -= valor
 	if paciencia_atual <= 0.0:
+		$SomCavar.play()
 		remover_planta()
 
 func ocupar_caixa() -> bool:
@@ -60,6 +62,7 @@ func ocupar_caixa() -> bool:
 	modulate = Color(0.8, 0.6, 0.4)
 	await get_tree().create_timer(tempo_distracao_caixa).timeout
 	if is_instance_valid(self):
+		$SomCavar.play()
 		remover_planta()
 	return true
 

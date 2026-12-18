@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://d0xltcs8rtn13"]
 
 [ext_resource type="Script" uid="uid://bp5203hnll0wr" path="res://scripts/hud_combate.gd" id="1_rf6p1"]
+[ext_resource type="AudioStream" uid="uid://cq83atk1kfunc" path="res://audio/sfx/win.wav" id="2_m2xro"]
+[ext_resource type="AudioStream" uid="uid://df34wwl85mf6y" path="res://audio/sfx/lose.ogg" id="3_clljs"]
 
 [node name="HUDCombate" type="CanvasLayer" unique_id=1526330910]
 process_mode = 3
@@ -92,3 +94,9 @@ text = "Próxima Fase"
 [node name="BtnReiniciar" type="Button" parent="PainelFim/VBox" unique_id=1095649953]
 layout_mode = 2
 text = "Tentar Novamente"
+
+[node name="SomWin" type="AudioStreamPlayer" parent="." unique_id=519308322]
+stream = ExtResource("2_m2xro")
+
+[node name="SomLose" type="AudioStreamPlayer" parent="." unique_id=1199695717]
+stream = ExtResource("3_clljs")

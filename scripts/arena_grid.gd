@@ -47,6 +47,7 @@ func _tentar_plantar(celula: Vector2i) -> void:
 	
 	add_child(nova_planta)
 	celulas_ocupadas[celula] = nova_planta
+	$SomPlantar.play()
 
 func _tentar_recolher(celula: Vector2i) -> void:
 	if not celulas_ocupadas.has(celula):
@@ -55,6 +56,7 @@ func _tentar_recolher(celula: Vector2i) -> void:
 	if is_instance_valid(planta):
 		gerenciador_deck.adicionar_energia(planta.custo_pago * 0.5)
 		planta.remover_planta()
+		$SomCavar.play()
 
 func obter_centro_celula(celula: Vector2i) -> Vector2:
 	return Vector2(celula) * tamanho_celula + (tamanho_celula * 0.5)
