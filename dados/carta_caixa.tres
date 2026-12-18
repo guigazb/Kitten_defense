@@ -2,10 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://c5akni8ageyyu" path="res://cenas/plantas/caixa_papelao.tscn" id="1_aprgh"]
 [ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="2_kq0fn"]
+[ext_resource type="Texture2D" path="res://assets/plantas/caixa_papelao.png" id="9_icone"]
 
 [resource]
 script = ExtResource("2_kq0fn")
 nome = "Caixa Papelão"
 custo = 1.0
+icone = ExtResource("9_icone")
+descricao = "O primeiro gato que passa entra nela e fica distraído por alguns segundos."
+fase_desbloqueio = 1
+cor = Color(0.98, 0.8, 0.64, 1)
 cena_planta = ExtResource("1_aprgh")
 metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

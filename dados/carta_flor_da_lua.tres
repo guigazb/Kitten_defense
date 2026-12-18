@@ -2,10 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://b7dsbnkfyjfw2" path="res://cenas/plantas/flor_da_lua.tscn" id="1_osk5p"]
 [ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="2_royre"]
+[ext_resource type="Texture2D" path="res://assets/plantas/flor_da_lua.png" id="9_icone"]
 
 [resource]
 script = ExtResource("2_royre")
 nome = "Flor da Lua"
 custo = 1.0
+icone = ExtResource("9_icone")
+descricao = "Barata e frágil. Rende muito à noite e pouco de dia: ótima quando escurece."
+fase_desbloqueio = 1
+cor = Color(0.86, 0.78, 1, 1)
 cena_planta = ExtResource("1_osk5p")
 metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

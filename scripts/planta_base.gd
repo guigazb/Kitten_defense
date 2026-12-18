@@ -10,6 +10,9 @@ enum Tipo { PRODUTORA, BLOQUEADORA, BORRIFADORA, CAIXA }
 @export var intervalo_acao: float = 2.0
 @export var cena_projetil: PackedScene
 @export var energia_gerada: float = 1.5
+## Produtoras: Girassol rende de dia, Flor da Lua rende à noite. Fora do seu horário rendem só esta fração.
+@export var rende_a_noite: bool = false
+@export_range(0.0, 1.0) var fracao_fora_de_hora: float = 0.35
 @export var tempo_distracao_caixa: float = 5.0
 
 var linha: int = 0
@@ -18,6 +21,8 @@ var custo_pago: float = 0.0
 var paciencia_atual: float
 var gerenciador_deck: GerenciadorDeck
 var caixa_ocupada: bool = false
+
+const CENA_MOEDA := preload("res://cenas/plantas/moeda_energia.tscn")
 
 @onready var timer_acao: Timer = $TimerAcao
 
@@ -32,10 +37,17 @@ func _ready() -> void:
 func _executar_acao() -> void:
 	match tipo:
 		Tipo.PRODUTORA:
-			if gerenciador_deck:
-				gerenciador_deck.adicionar_energia(energia_gerada)
+			# A energia sai como moedinha para o jogador clicar.
+			var moeda: MoedaEnergia = CENA_MOEDA.instantiate()
+			var fora_de_hora := gerenciador_deck != null and gerenciador_deck.fase_noturna != rende_a_noite
+			moeda.valor = energia_gerada * (fracao_fora_de_hora if fora_de_hora else 1.0)
+			moeda.fraca = fora_de_hora
+			moeda.deck = gerenciador_deck
+			moeda.position = position + Vector2(randf_range(-14, 14), -20)
+			get_parent().add_child(moeda)
 		Tipo.BORRIFADORA:
 			if _tem_gato_na_faixa() and cena_projetil:
+				$SomBorrifador.play()
 				var proj := cena_projetil.instantiate()
 				proj.position = position + Vector2(24, 0)
 				get_parent().add_child(proj)
@@ -58,7 +70,7 @@ func ocupar_caixa() -> bool:
 		return false
 	caixa_ocupada = true
 	modulate = Color(0.8, 0.6, 0.4)
-	await get_tree().create_timer(tempo_distracao_caixa).timeout
+	await get_tree().create_timer(tempo_distracao_caixa, false).timeout
 	if is_instance_valid(self):
 		remover_planta()
 	return true

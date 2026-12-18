@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu_pause.gd" id="s"]
+
+[node name="MenuPause" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("s")
+
+[node name="Fundo" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.25, 0.16, 0.2, 0.55)
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Painel" type="PanelContainer" parent="Centro"]
+
+[node name="VBox" type="VBoxContainer" parent="Centro/Painel"]
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Centro/Painel/VBox"]
+theme_type_variation = &"Subtitulo"
+text = "Pausado"
+horizontal_alignment = 1
+
+[node name="BtnContinuar" type="Button" parent="Centro/Painel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 58)
+text = "Continuar"
+
+[node name="BtnReiniciar" type="Button" parent="Centro/Painel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 58)
+text = "Reiniciar"
+
+[node name="BtnMenu" type="Button" parent="Centro/Painel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 58)
+text = "Menu"
+

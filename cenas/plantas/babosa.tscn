@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://cg2x84uejjhs"]
 
 [ext_resource type="PackedScene" uid="uid://dk1v5v8taegw6" path="res://cenas/plantas/planta_base.tscn" id="1_wmbkj"]
+[ext_resource type="Texture2D" path="res://assets/plantas/babosa.png" id="kd_sprite"]
 
 [node name="Babosa" unique_id=2094483250 instance=ExtResource("1_wmbkj")]
-modulate = Color(0.10664169, 0.5690717, 9.62615e-07, 1)
 tipo = 1
 paciencia_max = 320.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=557895105]
+texture = ExtResource("kd_sprite")

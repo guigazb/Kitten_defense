@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cnns1qrprqjsu" path="res://scripts/planta_base.gd" id="1_i1skg"]
 [ext_resource type="Texture2D" uid="uid://dquem80dwh15j" path="res://assets/icon.svg" id="2_00hif"]
+[ext_resource type="AudioStream" uid="uid://cyxr4cowpj4rn" path="res://audio/sfx/spray.wav" id="3_00hif"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_24lyk"]
 size = Vector2(78, 79)
@@ -10,7 +11,8 @@ size = Vector2(78, 79)
 script = ExtResource("1_i1skg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=557895105]
-scale = Vector2(0.6, 0.6)
+position = Vector2(0, -4)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_00hif")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1318260874]
@@ -18,3 +20,6 @@ position = Vector2(1, -0.5)
 shape = SubResource("RectangleShape2D_24lyk")
 
 [node name="TimerAcao" type="Timer" parent="." unique_id=739676482]
+
+[node name="SomBorrifador" type="AudioStreamPlayer" parent="." unique_id=1505106152]
+stream = ExtResource("3_00hif")
