@@ -96,6 +96,7 @@ func _executar_pulo() -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "position", position + Vector2(-96.0, -28.0), 0.2)
 	tween.tween_property(self, "position", position + Vector2(-96.0, 0.0), 0.2)
+	$SomPulo.play()
 
 func _on_area_exited(area: Area2D) -> void:
 	if area == planta_alvo:
