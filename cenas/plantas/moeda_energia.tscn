@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/moeda_energia.gd" id="s"]
+[ext_resource type="Texture2D" path="res://assets/moeda_energia.png" id="t"]
+[ext_resource type="AudioStream" uid="uid://bgv64425suvyy" path="res://audio/sfx/passar_cartas.wav" id="a"]
+
+[node name="MoedaEnergia" type="Node2D"]
+z_index = 10
+script = ExtResource("s")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("t")
+
+[node name="Som" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("a")
+volume_db = -4.0
+pitch_scale = 1.6

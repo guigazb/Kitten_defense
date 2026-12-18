@@ -2,9 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://dk1v5v8taegw6" path="res://cenas/plantas/planta_base.tscn" id="1_fl2hb"]
 [ext_resource type="PackedScene" uid="uid://yxulhlrd6exm" path="res://cenas/plantas/projetil_nevoa.tscn" id="2_k7yaw"]
+[ext_resource type="Texture2D" path="res://assets/plantas/hortela.png" id="kd_sprite"]
 
 [node name="Hortela" unique_id=2094483250 instance=ExtResource("1_fl2hb")]
-modulate = Color(0.2784314, 1, 1, 1)
 paciencia_max = 90.0
 intervalo_acao = 1.8
 cena_projetil = ExtResource("2_k7yaw")
+
+[node name="Sprite2D" parent="." index="0" unique_id=557895105]
+texture = ExtResource("kd_sprite")

@@ -39,7 +39,9 @@ centered = false
 
 [node name="GerenciadorDeck" type="Node" parent="." unique_id=121169071]
 script = ExtResource("1_c30t7")
-baralho_completo = Array[ExtResource("2_diuq3")]([ExtResource("3_kbv8d"), ExtResource("4_165e4"), ExtResource("3_kbv8d"), ExtResource("4_165e4"), ExtResource("7_7tauu")])
+regeneracao_dia = 0.3
+energia_inicial = 3.0
+baralho_completo = Array[ExtResource("2_diuq3")]([ExtResource("3_kbv8d"), ExtResource("4_165e4"), ExtResource("7_7tauu"), ExtResource("4_165e4"), ExtResource("7_7tauu")])
 
 [node name="SomSelecao" type="AudioStreamPlayer" parent="GerenciadorDeck" unique_id=351925690]
 stream = ExtResource("6_jykrm")
@@ -52,8 +54,8 @@ stream = ExtResource("7_wkusc")
 script = ExtResource("8_a622g")
 arena = NodePath("../ArenaGrid")
 cenas_gatos = Array[PackedScene]([ExtResource("9_u46a3"), ExtResource("9_u46a3"), ExtResource("9_eitev")])
-total_gatos_onda = 10
-intervalo_spawn = 5.0
+total_gatos_onda = 14
+intervalo_spawn = 4.0
 
 [node name="ArenaGrid" type="Node2D" parent="." unique_id=559000971 node_paths=PackedStringArray("gerenciador_deck")]
 position = Vector2(241, 111)
@@ -75,6 +77,7 @@ gerenciador_deck = NodePath("../GerenciadorDeck")
 spawner_ondas = NodePath("../SpawnerOndas")
 arena_grid = NodePath("../ArenaGrid")
 proxima_fase_caminho = "uid://d1ppu7hiqmtr8"
+mostrar_dicas = true
 
 [node name="musicaFundo" type="AudioStreamPlayer" parent="." unique_id=186129308]
 stream = ExtResource("11_eitev")

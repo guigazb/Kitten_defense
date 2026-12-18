@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cbtjpp3hjmhre" path="res://imagens/fundo_02.jpg" id="m2"]
 [ext_resource type="Texture2D" uid="uid://k1h1aryn4pmq" path="res://imagens/fundo_03_final.jpeg" id="m3"]
 [ext_resource type="AudioStream" uid="uid://b8v1uxjp0j7rj" path="res://audio/musica/musica_home.mp3" id="mus"]
+[ext_resource type="PackedScene" path="res://ui/botao_som.tscn" id="som"]
 
 [node name="MenuFases" type="Control"]
 layout_mode = 3
@@ -125,6 +126,17 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 58)
 text = "Voltar"
 size_flags_horizontal = 4
+
+[node name="BotaoSom" parent="." instance=ExtResource("som")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -62.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = 58.0
+grow_horizontal = 0
 
 [node name="Musica" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("mus")

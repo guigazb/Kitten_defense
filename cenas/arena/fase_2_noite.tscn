@@ -41,15 +41,15 @@ centered = false
 [node name="GerenciadorDeck" type="Node" parent="." unique_id=121169071]
 script = ExtResource("1_22wqb")
 fase_noturna = true
-energia_inicial = 3.0
-baralho_completo = Array[ExtResource("2_wdmfu")]([ExtResource("3_mqnjp"), ExtResource("4_2ek16"), ExtResource("5_2ek16"), ExtResource("5_2ek16"), ExtResource("8_hmcvs"), ExtResource("8_hmcvs")])
+energia_inicial = 6.0
+baralho_completo = Array[ExtResource("2_wdmfu")]([ExtResource("3_mqnjp"), ExtResource("4_2ek16"), ExtResource("4_2ek16"), ExtResource("5_2ek16"), ExtResource("5_2ek16"), ExtResource("8_hmcvs")])
 
 [node name="SpawnerOndas" type="Node" parent="." unique_id=1690295914 node_paths=PackedStringArray("arena")]
 script = ExtResource("8_ull4k")
 arena = NodePath("../ArenaGrid")
 cenas_gatos = Array[PackedScene]([ExtResource("9_toacc"), ExtResource("11_putxq"), ExtResource("11_putxq")])
-total_gatos_onda = 14
-intervalo_spawn = 4.2
+total_gatos_onda = 16
+intervalo_spawn = 4.6
 
 [node name="ArenaGrid" type="Node2D" parent="." unique_id=559000971 node_paths=PackedStringArray("gerenciador_deck")]
 position = Vector2(243, 104)
@@ -59,7 +59,7 @@ tamanho_celula = Vector2(92.7, 94.6)
 mostrar_grade = false
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1064579409]
-color = Color(0.47058824, 0.5176471, 0.72156864, 1)
+color = Color(0.78, 0.82, 1, 1)
 
 [node name="HUDCombate" parent="." unique_id=1526330910 node_paths=PackedStringArray("gerenciador_deck", "spawner_ondas", "arena_grid") instance=ExtResource("13_us84b")]
 gerenciador_deck = NodePath("../GerenciadorDeck")

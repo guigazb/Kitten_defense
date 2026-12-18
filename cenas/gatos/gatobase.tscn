@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dh01p24fxvxq2"]
 
 [ext_resource type="Script" uid="uid://cfprtg56wunp5" path="res://scripts/gato_base.gd" id="1_3bsqo"]
-[ext_resource type="Texture2D" uid="uid://dquem80dwh15j" path="res://assets/icon.svg" id="2_p26gm"]
+[ext_resource type="SpriteFrames" path="res://assets/gatos/gato_comum.tres" id="2_p26gm"]
 [ext_resource type="AudioStream" uid="uid://d0jbf4ficru8b" path="res://audio/sfx/miado.wav" id="3_pduop"]
 [ext_resource type="AudioStream" uid="uid://cr88yx3w2v478" path="res://audio/sfx/ronronar.wav" id="4_iixt2"]
 [ext_resource type="AudioStream" uid="uid://ccmbbxx8b57gm" path="res://audio/sfx/pulo.wav" id="5_pulo"]
@@ -12,10 +12,11 @@ size = Vector2(76, 79)
 [node name="Gatobase" type="Area2D" unique_id=262742121]
 script = ExtResource("1_3bsqo")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1806870203]
-modulate = Color(0.9751093, 0.5932055, 0.2233648, 1)
-scale = Vector2(0.6, 0.6)
-texture = ExtResource("2_p26gm")
+[node name="Animacao" type="AnimatedSprite2D" parent="." unique_id=1806870203]
+position = Vector2(0, -6)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("2_p26gm")
+animation = &"andando"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1501148381]
 position = Vector2(1, -1.5)

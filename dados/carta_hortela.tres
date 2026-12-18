@@ -2,11 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://cg6ktdd0pf78s" path="res://cenas/plantas/hortela.tscn" id="1_abjjh"]
 [ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="1_im8uy"]
-[ext_resource type="Texture2D" path="res://assets/icones/carta_hortela.svg" id="9_icone"]
+[ext_resource type="Texture2D" path="res://assets/plantas/hortela.png" id="9_icone"]
 
 [resource]
 script = ExtResource("1_im8uy")
 nome = "Hortelã"
+custo = 3.0
 icone = ExtResource("9_icone")
+descricao = "Borrifa névoa aromática na fileira e deixa os gatinhos com sono."
+fase_desbloqueio = 0
+cor = Color(0.72, 0.93, 0.74, 1)
 cena_planta = ExtResource("1_abjjh")
 metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/lose.ogg-08f6433692ea507bd893fa157099f208.ogg
 
 [params]
 
-loop=true
+loop=false
 loop_offset=0
 bpm=0
 beat_count=0

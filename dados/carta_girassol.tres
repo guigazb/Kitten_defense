@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="1_8nckf"]
 [ext_resource type="PackedScene" uid="uid://b5uyf0nhpe2ct" path="res://cenas/plantas/girassol.tscn" id="1_t887r"]
-[ext_resource type="Texture2D" path="res://assets/icones/carta_girassol.svg" id="9_icone"]
+[ext_resource type="Texture2D" path="res://assets/plantas/girassol.png" id="9_icone"]
 
 [resource]
 script = ExtResource("1_8nckf")
 nome = "Girassol"
 icone = ExtResource("9_icone")
+descricao = "Solta moedinhas de energia: clique nelas! Rende muito de dia e pouco à noite."
+fase_desbloqueio = 0
+cor = Color(1, 0.91, 0.55, 1)
 cena_planta = ExtResource("1_t887r")
 metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

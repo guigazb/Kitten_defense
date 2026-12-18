@@ -42,15 +42,22 @@ centered = false
 
 [node name="GerenciadorDeck" type="Node" parent="." unique_id=121169071]
 script = ExtResource("1_idbk4")
-energia_inicial = 5.0
+energia_inicial = 7.0
+regeneracao_dia = 0.45
+anoitece_na_ninhada = true
+regeneracao_noite = 0.25
 baralho_completo = Array[ExtResource("2_6ibhv")]([ExtResource("7_10bwp"), ExtResource("4_tfvan"), ExtResource("4_mli2s"), ExtResource("4_mli2s"), ExtResource("3_k34lq"), ExtResource("7_7pi1q")])
 
 [node name="SpawnerOndas" type="Node" parent="." unique_id=1690295914 node_paths=PackedStringArray("arena")]
 script = ExtResource("8_eua5m")
 arena = NodePath("../ArenaGrid")
 cenas_gatos = Array[PackedScene]([ExtResource("9_tgix1"), ExtResource("10_p1pw5"), ExtResource("11_ae5nt")])
-total_gatos_onda = 20
-intervalo_spawn = 3.2
+total_gatos_onda = 26
+intervalo_spawn = 2.8
+multiplicador_distracao = 1.4
+intervalo_horda = 1.4
+ninhadas = PackedFloat32Array(0.45, 0.75)
+gatos_por_ninhada = 4
 
 [node name="ArenaGrid" type="Node2D" parent="." unique_id=559000971 node_paths=PackedStringArray("gerenciador_deck")]
 position = Vector2(246, 117)

@@ -4,8 +4,11 @@ extends Node
 signal energia_alterada(atual: float, maxima: float)
 signal mao_atualizada(mao: Array[CartaPlanta], proxima: CartaPlanta)
 signal selecao_alterada(indice: int)
+signal noite_alterada(noturna: bool)
 
 @export var fase_noturna: bool = false
+## Se ligado, a noite cai quando chega a grande ninhada (fase 3).
+@export var anoitece_na_ninhada: bool = false
 @export var energia_inicial: float = 4.0
 @export var energia_maxima: float = 10.0
 @export var regeneracao_dia: float = 0.85
@@ -16,6 +19,10 @@ var energia_atual: float
 var mao_atual: Array[CartaPlanta] = []
 var fila_compra: Array[CartaPlanta] = []
 var indice_selecionado: int = -1
+
+func definir_noite(noturna: bool) -> void:
+	fase_noturna = noturna
+	noite_alterada.emit(noturna)
 
 func _ready() -> void:
 	energia_atual = energia_inicial

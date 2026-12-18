@@ -12,23 +12,64 @@ signal modo_regador_alterado(ativo: bool)
 
 var celulas_ocupadas: Dictionary = {}
 var modo_regador: bool = false
+var celula_mouse := Vector2i(-1, -1)
+
+func _ready() -> void:
+	gerenciador_deck.selecao_alterada.connect(func(_i): queue_redraw())
+
+# Só redesenha quando o mouse muda de casa.
+func _process(_delta: float) -> void:
+	var celula := _celula_do_mouse()
+	if celula != celula_mouse:
+		celula_mouse = celula
+		queue_redraw()
+
+func _celula_do_mouse() -> Vector2i:
+	var pos := get_local_mouse_position()
+	var celula := Vector2i(floori(pos.x / tamanho_celula.x), floori(pos.y / tamanho_celula.y))
+	return celula if _dentro(celula) else Vector2i(-1, -1)
+
+func _dentro(celula: Vector2i) -> bool:
+	return celula.x >= 0 and celula.x < colunas and celula.y >= 0 and celula.y < linhas
 
 func _draw() -> void:
-	if not mostrar_grade:
+	if mostrar_grade:
+		for l in range(linhas):
+			for c in range(colunas):
+				var rect := Rect2(Vector2(c, l) * tamanho_celula, tamanho_celula)
+				var cor := Color(0.2, 0.5, 0.2, 0.25) if (l + c) % 2 == 0 else Color(0.15, 0.4, 0.15, 0.25)
+				draw_rect(rect, cor, true)
+				draw_rect(rect, Color(1, 1, 1, 0.15), false, 1.0)
+	_desenhar_destaque()
+
+# Destaca a casa sob o mouse e mostra a prévia da planta selecionada.
+func _desenhar_destaque() -> void:
+	if not _dentro(celula_mouse):
 		return
-	for l in range(linhas):
-		for c in range(colunas):
-			var rect := Rect2(Vector2(c, l) * tamanho_celula, tamanho_celula)
-			var cor := Color(0.2, 0.5, 0.2, 0.25) if (l + c) % 2 == 0 else Color(0.15, 0.4, 0.15, 0.25)
-			draw_rect(rect, cor, true)
-			draw_rect(rect, Color(1, 1, 1, 0.15), false, 1.0)
+	var rect := Rect2(Vector2(celula_mouse) * tamanho_celula, tamanho_celula).grow(-4)
+	var ocupada := celulas_ocupadas.has(celula_mouse)
+	if modo_regador:
+		if ocupada:
+			draw_rect(rect, Color(0.55, 0.8, 1, 0.35))
+			draw_rect(rect, Color(1, 1, 1, 0.9), false, 3.0)
+		return
+	var indice := gerenciador_deck.indice_selecionado
+	if indice == -1:
+		return
+	var carta := gerenciador_deck.mao_atual[indice]
+	var pode := not ocupada and gerenciador_deck.energia_atual >= carta.custo
+	draw_rect(rect, Color(1, 1, 1, 0.3) if pode else Color(1, 0.35, 0.35, 0.3))
+	draw_rect(rect, Color(1, 1, 1, 0.9) if pode else Color(1, 0.5, 0.5, 0.9), false, 3.0)
+	if not ocupada and carta.icone:
+		var tam := carta.icone.get_size()
+		var esc := minf((rect.size.x - 8) / tam.x, (rect.size.y - 8) / tam.y)
+		draw_texture_rect(carta.icone, Rect2(rect.get_center() - tam * esc * 0.5, tam * esc), false, Color(1, 1, 1, 0.55))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
 		definir_modo_regador(not modo_regador)
 	elif event is InputEventMouseButton and event.pressed:
-		var pos_local := get_local_mouse_position()
-		var celula := Vector2i(floori(pos_local.x / tamanho_celula.x), floori(pos_local.y / tamanho_celula.y))
+		var celula := _celula_do_mouse()
 		if event.button_index == MOUSE_BUTTON_RIGHT or (event.button_index == MOUSE_BUTTON_LEFT and modo_regador):
 			_tentar_recolher(celula)
 			definir_modo_regador(false)
@@ -39,11 +80,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func definir_modo_regador(ativo: bool) -> void:
 	modo_regador = ativo
 	modo_regador_alterado.emit(ativo)
+	queue_redraw()
 
 func _tentar_plantar(celula: Vector2i) -> void:
-	if celula.x < 0 or celula.x >= colunas or celula.y < 0 or celula.y >= linhas:
-		return
-	if celulas_ocupadas.has(celula):
+	if not _dentro(celula) or celulas_ocupadas.has(celula):
 		return
 	
 	var carta := gerenciador_deck.tentar_jogar_carta_selecionada()
@@ -77,3 +117,4 @@ func obter_centro_celula(celula: Vector2i) -> Vector2:
 func _on_planta_recolhida(celula: Vector2i) -> void:
 	celulas_ocupadas.erase(celula)
 	$SomCavar.play()
+	queue_redraw()

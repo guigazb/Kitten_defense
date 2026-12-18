@@ -11,3 +11,6 @@ export_credentials.cfg
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Jogo exportado (gerado pelos presets de exportação)
+build/

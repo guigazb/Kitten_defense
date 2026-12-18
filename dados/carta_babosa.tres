@@ -2,11 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://cg2x84uejjhs" path="res://cenas/plantas/babosa.tscn" id="1_i5git"]
 [ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="1_q2lev"]
-[ext_resource type="Texture2D" path="res://assets/icones/carta_babosa.svg" id="9_icone"]
+[ext_resource type="Texture2D" path="res://assets/plantas/babosa.png" id="9_icone"]
 
 [resource]
 script = ExtResource("1_q2lev")
 nome = "Babosa"
+custo = 3.0
 icone = ExtResource("9_icone")
+descricao = "Macia e resistente: segura os gatos enquanto eles se esfregam nela."
+fase_desbloqueio = 0
+cor = Color(0.7, 0.85, 0.98, 1)
 cena_planta = ExtResource("1_i5git")
 metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

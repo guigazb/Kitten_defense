@@ -4,6 +4,11 @@
 [ext_resource type="AudioStream" uid="uid://cq83atk1kfunc" path="res://audio/sfx/win.wav" id="win"]
 [ext_resource type="AudioStream" uid="uid://df34wwl85mf6y" path="res://audio/sfx/lose.ogg" id="lose"]
 [ext_resource type="PackedScene" path="res://ui/menu_pause.tscn" id="mp"]
+[ext_resource type="PackedScene" path="res://ui/botao_som.tscn" id="som"]
+[ext_resource type="Script" path="res://scripts/dicas.gd" id="dicas"]
+[ext_resource type="Texture2D" path="res://assets/icones/marca_ninhada.png" id="ninhada"]
+[ext_resource type="Texture2D" path="res://assets/faixa_ninhada.png" id="faixa"]
+[ext_resource type="Script" path="res://scripts/texto_curvo.gd" id="curvo"]
 [ext_resource type="Texture2D" path="res://imagens/moeda.png" id="e"]
 [ext_resource type="Texture2D" path="res://assets/icones/cabeca_gato.svg" id="g"]
 [ext_resource type="Texture2D" path="res://imagens/medalha.png" id="p"]
@@ -16,9 +21,9 @@ script = ExtResource("s")
 
 [node name="PainelEnergia" type="PanelContainer" parent="."]
 offset_left = 12.0
-offset_top = 12.0
+offset_top = 26.0
 offset_right = 342.0
-offset_bottom = 60.0
+offset_bottom = 74.0
 theme_type_variation = &"Pilula"
 
 [node name="HBox" type="HBoxContainer" parent="PainelEnergia"]
@@ -49,10 +54,10 @@ horizontal_alignment = 2
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -402.0
-offset_top = 12.0
-offset_right = -72.0
-offset_bottom = 60.0
+offset_left = -456.0
+offset_top = 26.0
+offset_right = -126.0
+offset_bottom = 74.0
 grow_horizontal = 0
 theme_type_variation = &"Pilula"
 
@@ -64,9 +69,21 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 20)
 size_flags_horizontal = 3
 size_flags_vertical = 4
+tooltip_text = "Quanto falta para todos os gatinhos dormirem"
 theme_type_variation = &"BarraOnda"
 step = 0.01
 show_percentage = false
+
+[node name="MarcaNinhada" type="TextureRect" parent="PainelOnda/HBox/BarraOnda"]
+unique_name_in_owner = true
+offset_left = -13.0
+offset_top = -26.0
+offset_right = 23.0
+offset_bottom = 16.0
+tooltip_text = "Aqui chega a grande ninhada!"
+texture = ExtResource("ninhada")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="CabecaGato" type="TextureRect" parent="PainelOnda/HBox/BarraOnda"]
 unique_name_in_owner = true
@@ -78,27 +95,31 @@ texture = ExtResource("g")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LabelOnda" type="Label" parent="PainelOnda/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(66, 0)
-horizontal_alignment = 2
-tooltip_text = "Gatos satisfeitos"
-
 [node name="BtnPause" type="TextureButton" parent="."]
 unique_name_in_owner = true
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -62.0
-offset_top = 8.0
+offset_top = 22.0
 offset_right = -8.0
-offset_bottom = 62.0
+offset_bottom = 76.0
 grow_horizontal = 0
 focus_mode = 0
 tooltip_text = "Pausar (Esc ou Espaço)"
 texture_normal = ExtResource("pa")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="BotaoSom" parent="." instance=ExtResource("som")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -118.0
+offset_top = 24.0
+offset_right = -70.0
+offset_bottom = 72.0
+grow_horizontal = 0
 
 [node name="PainelInferior" type="PanelContainer" parent="."]
 anchors_preset = 12
@@ -170,6 +191,103 @@ theme_type_variation = &"Carta"
 toggle_mode = true
 icon = ExtResource("r")
 icon_alignment = 1
+
+[node name="Dicas" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 78.0
+offset_right = 150.0
+offset_bottom = 118.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"Pilula"
+script = ExtResource("dicas")
+
+[node name="Texto" type="Label" parent="Dicas"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+
+[node name="Novidades" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.96, 0.92, 0.92)
+
+[node name="Centro" type="CenterContainer" parent="Novidades"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Novidades/Centro"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Titulo" type="Label" parent="Novidades/Centro/VBox"]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Novidades no jardim!"
+horizontal_alignment = 1
+
+[node name="FichasNovas" type="HBoxContainer" parent="Novidades/Centro/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="BtnComecar" type="Button" parent="Novidades/Centro/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 58)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Vamos lá!"
+
+[node name="AvisoHorda" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -150.0
+offset_right = 460.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(460, 101)
+mouse_filter = 2
+texture = ExtResource("faixa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Control" parent="AvisoHorda"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = 78.0
+offset_right = -150.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("curvo")
+texto = "Lá vem uma grande
+ninhada de gatinhos!"
+desvios = PackedFloat32Array(-8.6, -12.8, -11.1, -2, 6.4, 13.1, 14.8, 8.1, -7.8)
 
 [node name="FundoFim" type="ColorRect" parent="."]
 unique_name_in_owner = true
