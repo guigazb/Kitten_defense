@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu_fases.gd" id="s"]
+[ext_resource type="Texture2D" uid="uid://yfvjb6lqc5xu" path="res://imagens/capa.jpeg" id="bg"]
+[ext_resource type="Texture2D" uid="uid://c3rdyln5ggnmo" path="res://imagens/pata.png" id="p"]
+[ext_resource type="Texture2D" uid="uid://c5iiny8g2spof" path="res://imagens/fundo_01.jpg" id="m1"]
+[ext_resource type="Texture2D" uid="uid://cbtjpp3hjmhre" path="res://imagens/fundo_02.jpg" id="m2"]
+[ext_resource type="Texture2D" uid="uid://k1h1aryn4pmq" path="res://imagens/fundo_03_final.jpeg" id="m3"]
+[ext_resource type="AudioStream" uid="uid://b8v1uxjp0j7rj" path="res://audio/musica/musica_home.mp3" id="mus"]
+
+[node name="MenuFases" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("s")
+
+[node name="Fundo" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Veu" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.96, 0.92, 0.85)
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Centro"]
+theme_override_constants/separation = 28
+
+[node name="Titulo" type="Label" parent="Centro/VBox"]
+theme_type_variation = &"Titulo"
+text = "Fases"
+horizontal_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="Centro/VBox"]
+theme_override_constants/separation = 24
+
+[node name="BtnFase1" type="Button" parent="Centro/VBox/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 236)
+text = "Fase 1: Dia"
+icon = ExtResource("m1")
+icon_alignment = 1
+vertical_icon_alignment = 0
+theme_override_constants/icon_max_width = 264
+
+[node name="Patinha" type="TextureRect" parent="Centro/VBox/HBox/BtnFase1"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -62.0
+offset_top = -16.0
+offset_right = 14.0
+offset_bottom = 60.0
+mouse_filter = 2
+texture = ExtResource("p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnFase2" type="Button" parent="Centro/VBox/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 236)
+text = "Fase 2: Noite"
+icon = ExtResource("m2")
+icon_alignment = 1
+vertical_icon_alignment = 0
+theme_override_constants/icon_max_width = 264
+
+[node name="Patinha" type="TextureRect" parent="Centro/VBox/HBox/BtnFase2"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -62.0
+offset_top = -16.0
+offset_right = 14.0
+offset_bottom = 60.0
+mouse_filter = 2
+texture = ExtResource("p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnFase3" type="Button" parent="Centro/VBox/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 236)
+text = "Fase 3: Final"
+icon = ExtResource("m3")
+icon_alignment = 1
+vertical_icon_alignment = 0
+theme_override_constants/icon_max_width = 264
+
+[node name="Patinha" type="TextureRect" parent="Centro/VBox/HBox/BtnFase3"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -62.0
+offset_top = -16.0
+offset_right = 14.0
+offset_bottom = 60.0
+mouse_filter = 2
+texture = ExtResource("p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnVoltar" type="Button" parent="Centro/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 58)
+text = "Voltar"
+size_flags_horizontal = 4
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("mus")
+autoplay = true

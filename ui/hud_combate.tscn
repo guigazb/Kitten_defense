@@ -1,102 +1,238 @@
 [gd_scene format=3 uid="uid://d0xltcs8rtn13"]
 
-[ext_resource type="Script" uid="uid://bp5203hnll0wr" path="res://scripts/hud_combate.gd" id="1_rf6p1"]
-[ext_resource type="AudioStream" uid="uid://cq83atk1kfunc" path="res://audio/sfx/win.wav" id="2_m2xro"]
-[ext_resource type="AudioStream" uid="uid://df34wwl85mf6y" path="res://audio/sfx/lose.ogg" id="3_clljs"]
+[ext_resource type="Script" uid="uid://bp5203hnll0wr" path="res://scripts/hud_combate.gd" id="s"]
+[ext_resource type="AudioStream" uid="uid://cq83atk1kfunc" path="res://audio/sfx/win.wav" id="win"]
+[ext_resource type="AudioStream" uid="uid://df34wwl85mf6y" path="res://audio/sfx/lose.ogg" id="lose"]
+[ext_resource type="PackedScene" path="res://ui/menu_pause.tscn" id="mp"]
+[ext_resource type="Texture2D" path="res://imagens/moeda.png" id="e"]
+[ext_resource type="Texture2D" path="res://assets/icones/cabeca_gato.svg" id="g"]
+[ext_resource type="Texture2D" path="res://imagens/medalha.png" id="p"]
+[ext_resource type="Texture2D" path="res://assets/icones/regador.svg" id="r"]
+[ext_resource type="Texture2D" path="res://imagens/bnt_pause.png" id="pa"]
 
 [node name="HUDCombate" type="CanvasLayer" unique_id=1526330910]
 process_mode = 3
-script = ExtResource("1_rf6p1")
+script = ExtResource("s")
 
-[node name="PainelSuperior" type="PanelContainer" parent="." unique_id=507047045]
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 27.0
-grow_horizontal = 2
+[node name="PainelEnergia" type="PanelContainer" parent="."]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 342.0
+offset_bottom = 60.0
+theme_type_variation = &"Pilula"
 
-[node name="HBox" type="HBoxContainer" parent="PainelSuperior" unique_id=1491915869]
-layout_mode = 2
+[node name="HBox" type="HBoxContainer" parent="PainelEnergia"]
+theme_override_constants/separation = 10
 
-[node name="BarraEnergia" type="ProgressBar" parent="PainelSuperior/HBox" unique_id=172613809]
-custom_minimum_size = Vector2(220, 24)
-layout_mode = 2
+[node name="Icone" type="TextureRect" parent="PainelEnergia/HBox"]
+custom_minimum_size = Vector2(32, 32)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BarraEnergia" type="ProgressBar" parent="PainelEnergia/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 0.01
 show_percentage = false
 
-[node name="LabelEnergia" type="Label" parent="PainelSuperior/HBox" unique_id=1418160645]
-layout_mode = 2
+[node name="LabelEnergia" type="Label" parent="PainelEnergia/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 0)
+horizontal_alignment = 2
 
-[node name="LabelOnda" type="Label" parent="PainelSuperior/HBox" unique_id=697992223]
-layout_mode = 2
+[node name="PainelOnda" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -402.0
+offset_top = 12.0
+offset_right = -72.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_type_variation = &"Pilula"
 
-[node name="PainelInferior" type="PanelContainer" parent="." unique_id=1529520721]
+[node name="HBox" type="HBoxContainer" parent="PainelOnda"]
+theme_override_constants/separation = 20
+
+[node name="BarraOnda" type="ProgressBar" parent="PainelOnda/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"BarraOnda"
+step = 0.01
+show_percentage = false
+
+[node name="CabecaGato" type="TextureRect" parent="PainelOnda/HBox/BarraOnda"]
+unique_name_in_owner = true
+offset_left = -18.0
+offset_top = -8.0
+offset_right = 18.0
+offset_bottom = 28.0
+texture = ExtResource("g")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelOnda" type="Label" parent="PainelOnda/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(66, 0)
+horizontal_alignment = 2
+tooltip_text = "Gatos satisfeitos"
+
+[node name="BtnPause" type="TextureButton" parent="."]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -62.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 62.0
+grow_horizontal = 0
+focus_mode = 0
+tooltip_text = "Pausar (Esc ou Espaço)"
+texture_normal = ExtResource("pa")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PainelInferior" type="PanelContainer" parent="."]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -23.0
+offset_top = -66.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_type_variation = &"BarraCartas"
 
-[node name="HBox" type="HBoxContainer" parent="PainelInferior" unique_id=1607577688]
-layout_mode = 2
+[node name="HBox" type="HBoxContainer" parent="PainelInferior"]
+alignment = 1
+theme_override_constants/separation = 22
 
-[node name="CartasMao" type="HBoxContainer" parent="PainelInferior/HBox" unique_id=1902858350]
-layout_mode = 2
+[node name="CartasMao" type="HBoxContainer" parent="PainelInferior/HBox"]
+unique_name_in_owner = true
+theme_override_constants/separation = 8
 
-[node name="Carta1" type="Button" parent="PainelInferior/HBox/CartasMao" unique_id=1788111666]
-custom_minimum_size = Vector2(140, 64)
-layout_mode = 2
+[node name="Carta1" type="Button" parent="PainelInferior/HBox/CartasMao"]
+custom_minimum_size = Vector2(170, 54)
+focus_mode = 0
+theme_type_variation = &"Carta"
+toggle_mode = true
+alignment = 0
 
-[node name="Carta2" type="Button" parent="PainelInferior/HBox/CartasMao" unique_id=1187574267]
-custom_minimum_size = Vector2(140, 64)
-layout_mode = 2
+[node name="Carta2" type="Button" parent="PainelInferior/HBox/CartasMao"]
+custom_minimum_size = Vector2(170, 54)
+focus_mode = 0
+theme_type_variation = &"Carta"
+toggle_mode = true
+alignment = 0
 
-[node name="Carta3" type="Button" parent="PainelInferior/HBox/CartasMao" unique_id=1161609375]
-custom_minimum_size = Vector2(140, 64)
-layout_mode = 2
+[node name="Carta3" type="Button" parent="PainelInferior/HBox/CartasMao"]
+custom_minimum_size = Vector2(170, 54)
+focus_mode = 0
+theme_type_variation = &"Carta"
+toggle_mode = true
+alignment = 0
 
-[node name="Carta4" type="Button" parent="PainelInferior/HBox/CartasMao" unique_id=721041706]
-custom_minimum_size = Vector2(140, 64)
-layout_mode = 2
+[node name="Carta4" type="Button" parent="PainelInferior/HBox/CartasMao"]
+custom_minimum_size = Vector2(170, 54)
+focus_mode = 0
+theme_type_variation = &"Carta"
+toggle_mode = true
+alignment = 0
 
-[node name="LabelProxima" type="Label" parent="PainelInferior/HBox" unique_id=2127371253]
-layout_mode = 2
+[node name="Proxima" type="HBoxContainer" parent="PainelInferior/HBox"]
 
-[node name="DicaRegador" type="Label" parent="PainelInferior/HBox" unique_id=1475994140]
-layout_mode = 2
-text = "Botão Direito: Recolher (+50% energia)"
+[node name="Texto" type="Label" parent="PainelInferior/HBox/Proxima"]
+text = "Próxima"
+theme_override_font_sizes/font_size = 16
 
-[node name="PainelFim" type="PanelContainer" parent="." unique_id=1844745017]
-custom_minimum_size = Vector2(420, 200)
+[node name="IconeProxima" type="TextureRect" parent="PainelInferior/HBox/Proxima"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnRegador" type="Button" parent="PainelInferior/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+focus_mode = 0
+tooltip_text = "Regador (R ou botão direito): recolhe uma planta e devolve metade da energia"
+theme_type_variation = &"Carta"
+toggle_mode = true
+icon = ExtResource("r")
+icon_alignment = 1
+
+[node name="FundoFim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.25, 0.16, 0.2, 0.55)
+visible = false
+
+[node name="PainelFim" type="PanelContainer" parent="FundoFim"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -23.5
-offset_right = 20.0
-offset_bottom = 23.5
+custom_minimum_size = Vector2(480, 0)
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="PainelFim" unique_id=308533336]
-layout_mode = 2
+[node name="VBox" type="VBoxContainer" parent="FundoFim/PainelFim"]
+theme_override_constants/separation = 12
 
-[node name="LabelResultado" type="Label" parent="PainelFim/VBox" unique_id=1477051799]
-layout_mode = 2
+[node name="IconeFim" type="TextureRect" parent="FundoFim/PainelFim/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelTitulo" type="Label" parent="FundoFim/PainelFim/VBox"]
+unique_name_in_owner = true
+theme_type_variation = &"Subtitulo"
 horizontal_alignment = 1
 
-[node name="BtnProxima" type="Button" parent="PainelFim/VBox" unique_id=450945602]
-layout_mode = 2
+[node name="LabelResultado" type="Label" parent="FundoFim/PainelFim/VBox"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnProxima" type="Button" parent="FundoFim/PainelFim/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 58)
 text = "Próxima Fase"
 
-[node name="BtnReiniciar" type="Button" parent="PainelFim/VBox" unique_id=1095649953]
-layout_mode = 2
+[node name="BtnReiniciar" type="Button" parent="FundoFim/PainelFim/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 58)
 text = "Tentar Novamente"
 
-[node name="SomWin" type="AudioStreamPlayer" parent="." unique_id=519308322]
-stream = ExtResource("2_m2xro")
+[node name="BtnMenu" type="Button" parent="FundoFim/PainelFim/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 58)
+text = "Voltar ao Menu"
 
-[node name="SomLose" type="AudioStreamPlayer" parent="." unique_id=1199695717]
-stream = ExtResource("3_clljs")
+[node name="MenuPause" parent="." instance=ExtResource("mp")]
+unique_name_in_owner = true
+
+[node name="SomWin" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("win")
+
+[node name="SomLose" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("lose")

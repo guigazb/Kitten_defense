@@ -14,8 +14,31 @@
 [ext_resource type="PackedScene" uid="uid://dckxm6vld0di7" path="res://cenas/gatos/gato_gordinho.tscn" id="11_ae5nt"]
 [ext_resource type="PackedScene" uid="uid://d0xltcs8rtn13" path="res://ui/hud_combate.tscn" id="13_48w7d"]
 [ext_resource type="AudioStream" uid="uid://c1dafa2d06yah" path="res://audio/musica/musica_final.mp3" id="14_7pi1q"]
+[ext_resource type="AudioStream" uid="uid://bgv64425suvyy" path="res://audio/sfx/passar_cartas.wav" id="kd_SomSelecao"]
+[ext_resource type="AudioStream" uid="uid://bqp0vi7ib3cb" path="res://audio/sfx/erro.wav" id="kd_SemEnergia"]
+[ext_resource type="AudioStream" uid="uid://cv0ajueutgppj" path="res://audio/sfx/plantar.mp3" id="kd_SomPlantar"]
+[ext_resource type="AudioStream" uid="uid://bh0rdm22dusmh" path="res://audio/sfx/cavar.wav" id="kd_SomCavar"]
+[ext_resource type="Texture2D" uid="uid://k1h1aryn4pmq" path="res://imagens/fundo_03_final.jpeg" id="kd_fundo"]
 
 [node name="Fase3Final" type="Node2D" unique_id=1106611371]
+
+[node name="Fundo" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Cor" type="ColorRect" parent="Fundo"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2, 0.33, 0.3, 1)
+
+[node name="Imagem" type="Sprite2D" parent="Fundo"]
+position = Vector2(0, -14)
+scale = Vector2(0.857143, 0.857143)
+texture = ExtResource("kd_fundo")
+centered = false
 
 [node name="GerenciadorDeck" type="Node" parent="." unique_id=121169071]
 script = ExtResource("1_idbk4")
@@ -30,9 +53,11 @@ total_gatos_onda = 20
 intervalo_spawn = 3.2
 
 [node name="ArenaGrid" type="Node2D" parent="." unique_id=559000971 node_paths=PackedStringArray("gerenciador_deck")]
-position = Vector2(160, 100)
+position = Vector2(246, 117)
 script = ExtResource("10_mpnqq")
 gerenciador_deck = NodePath("../GerenciadorDeck")
+tamanho_celula = Vector2(91.9, 92.0)
+mostrar_grade = false
 
 [node name="HUDCombate" parent="." unique_id=1526330910 node_paths=PackedStringArray("gerenciador_deck", "spawner_ondas", "arena_grid") instance=ExtResource("13_48w7d")]
 gerenciador_deck = NodePath("../GerenciadorDeck")
@@ -46,3 +71,15 @@ color = Color(1, 0.84705883, 0.69411767, 1)
 stream = ExtResource("14_7pi1q")
 volume_db = 0.912
 autoplay = true
+
+[node name="SomSelecao" type="AudioStreamPlayer" parent="GerenciadorDeck"]
+stream = ExtResource("kd_SomSelecao")
+
+[node name="SemEnergia" type="AudioStreamPlayer" parent="GerenciadorDeck"]
+stream = ExtResource("kd_SemEnergia")
+
+[node name="SomPlantar" type="AudioStreamPlayer" parent="ArenaGrid"]
+stream = ExtResource("kd_SomPlantar")
+
+[node name="SomCavar" type="AudioStreamPlayer" parent="ArenaGrid"]
+stream = ExtResource("kd_SomCavar")

@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="1_8nckf"]
 [ext_resource type="PackedScene" uid="uid://b5uyf0nhpe2ct" path="res://cenas/plantas/girassol.tscn" id="1_t887r"]
+[ext_resource type="Texture2D" path="res://assets/icones/carta_girassol.svg" id="9_icone"]
 
 [resource]
 script = ExtResource("1_8nckf")
 nome = "Girassol"
+icone = ExtResource("9_icone")
 cena_planta = ExtResource("1_t887r")
 metadata/_custom_type_script = "uid://cyic6mmfkjqxh"

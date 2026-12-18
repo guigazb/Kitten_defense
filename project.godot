@@ -11,13 +11,21 @@ config_version=5
 [application]
 
 config/name="kitten Defense"
-run/main_scene="uid://b5qhi1ggcckrq"
+run/main_scene="res://ui/menu_inicio.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
+
+[autoload]
+
+Progresso="*res://scripts/progresso.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="res://ui/tema.tres"
 
 [physics]
 

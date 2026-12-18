@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu_inicio.gd" id="s"]
+[ext_resource type="Texture2D" uid="uid://yfvjb6lqc5xu" path="res://imagens/capa.jpeg" id="bg"]
+[ext_resource type="AudioStream" uid="uid://b8v1uxjp0j7rj" path="res://audio/musica/musica_home.mp3" id="mus"]
+
+[node name="MenuInicio" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("s")
+
+[node name="Fundo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Botoes" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -96.0
+offset_right = 420.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="BtnJogar" type="Button" parent="Botoes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 62)
+layout_mode = 2
+text = "Jogar"
+
+[node name="BtnFases" type="Button" parent="Botoes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 62)
+layout_mode = 2
+text = "Fases"
+
+[node name="BtnSair" type="Button" parent="Botoes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 62)
+layout_mode = 2
+text = "Sair"
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("mus")
+autoplay = true

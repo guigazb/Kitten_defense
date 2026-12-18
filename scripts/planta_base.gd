@@ -52,7 +52,6 @@ func receber_mordiscada(valor: float) -> void:
 		return
 	paciencia_atual -= valor
 	if paciencia_atual <= 0.0:
-		$SomCavar.play()
 		remover_planta()
 
 func ocupar_caixa() -> bool:
@@ -60,9 +59,8 @@ func ocupar_caixa() -> bool:
 		return false
 	caixa_ocupada = true
 	modulate = Color(0.8, 0.6, 0.4)
-	await get_tree().create_timer(tempo_distracao_caixa).timeout
+	await get_tree().create_timer(tempo_distracao_caixa, false).timeout
 	if is_instance_valid(self):
-		$SomCavar.play()
 		remover_planta()
 	return true
 

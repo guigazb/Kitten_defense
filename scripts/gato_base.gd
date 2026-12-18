@@ -16,12 +16,14 @@ var ja_pulou: bool = false
 var preso_na_caixa: bool = false
 var planta_alvo: PlantaBase = null
 var escala_original: Vector2 = Vector2.ONE
+var cor_original: Color = Color.WHITE
 
 @onready var sprite: Sprite2D = $Sprite2D
 
 func _ready() -> void:
 	add_to_group("gatos")
 	escala_original = sprite.scale
+	cor_original = sprite.modulate
 	area_entered.connect(_on_area_entered)
 	area_exited.connect(_on_area_exited)
 	$SomMiado.play()
@@ -58,7 +60,7 @@ func _animar_acerto() -> void:
 	var tween := create_tween().set_parallel(true)
 	sprite.modulate = Color(1.4, 1.9, 2.2)
 	sprite.scale = escala_original * Vector2(1.15, 0.88)
-	tween.tween_property(sprite, "modulate", Color.WHITE, 0.16)
+	tween.tween_property(sprite, "modulate", cor_original, 0.16)
 	tween.tween_property(sprite, "scale", escala_original, 0.16)
 	$CPUParticles2D.restart()
 
@@ -79,7 +81,7 @@ func _on_area_entered(area: Area2D) -> void:
 		if area.tipo == PlantaBase.Tipo.CAIXA and not area.caixa_ocupada:
 			area.ocupar_caixa()
 			preso_na_caixa = true
-			await get_tree().create_timer(area.tempo_distracao_caixa).timeout
+			await get_tree().create_timer(area.tempo_distracao_caixa, false).timeout
 			if is_instance_valid(self) and not satisfeito:
 				preso_na_caixa = false
 				receber_distracao(distracao_max * 0.4)
@@ -93,6 +95,7 @@ func _on_area_entered(area: Area2D) -> void:
 		planta_alvo = area
 
 func _executar_pulo() -> void:
+	$SomPulo.play()
 	var tween := create_tween()
 	tween.tween_property(self, "position", position + Vector2(-96.0, -28.0), 0.2)
 	tween.tween_property(self, "position", position + Vector2(-96.0, 0.0), 0.2)

@@ -15,8 +15,27 @@
 [ext_resource type="PackedScene" uid="uid://d0xltcs8rtn13" path="res://ui/hud_combate.tscn" id="11_tkqq5"]
 [ext_resource type="AudioStream" uid="uid://cv0ajueutgppj" path="res://audio/sfx/plantar.mp3" id="12_po00y"]
 [ext_resource type="AudioStream" uid="uid://bh0rdm22dusmh" path="res://audio/sfx/cavar.wav" id="13_efsft"]
+[ext_resource type="Texture2D" uid="uid://c5iiny8g2spof" path="res://imagens/fundo_01.jpg" id="kd_fundo"]
 
 [node name="Fase1Dia" type="Node2D" unique_id=1106611371]
+
+[node name="Fundo" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Cor" type="ColorRect" parent="Fundo"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.55, 0.78, 0.42, 1)
+
+[node name="Imagem" type="Sprite2D" parent="Fundo"]
+position = Vector2(0, -16)
+scale = Vector2(0.600000, 0.600000)
+texture = ExtResource("kd_fundo")
+centered = false
 
 [node name="GerenciadorDeck" type="Node" parent="." unique_id=121169071]
 script = ExtResource("1_c30t7")
@@ -37,9 +56,11 @@ total_gatos_onda = 10
 intervalo_spawn = 5.0
 
 [node name="ArenaGrid" type="Node2D" parent="." unique_id=559000971 node_paths=PackedStringArray("gerenciador_deck")]
-position = Vector2(160, 100)
+position = Vector2(241, 111)
 script = ExtResource("10_fjqrf")
 gerenciador_deck = NodePath("../GerenciadorDeck")
+tamanho_celula = Vector2(92.6, 93.4)
+mostrar_grade = false
 
 [node name="SomPlantar" type="AudioStreamPlayer" parent="ArenaGrid" unique_id=1361754765]
 stream = ExtResource("12_po00y")

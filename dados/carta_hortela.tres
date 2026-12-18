@@ -2,8 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://cg6ktdd0pf78s" path="res://cenas/plantas/hortela.tscn" id="1_abjjh"]
 [ext_resource type="Script" uid="uid://cyic6mmfkjqxh" path="res://scripts/carta_planta.gd" id="1_im8uy"]
+[ext_resource type="Texture2D" path="res://assets/icones/carta_hortela.svg" id="9_icone"]
 
 [resource]
 script = ExtResource("1_im8uy")
+nome = "Hortelã"
+icone = ExtResource("9_icone")
 cena_planta = ExtResource("1_abjjh")
 metadata/_custom_type_script = "uid://cyic6mmfkjqxh"
