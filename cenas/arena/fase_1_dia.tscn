@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dckxm6vld0di7" path="res://cenas/gatos/gato_gordinho.tscn" id="9_eitev"]
 [ext_resource type="PackedScene" uid="uid://dh01p24fxvxq2" path="res://cenas/gatos/gatobase.tscn" id="9_u46a3"]
 [ext_resource type="Script" uid="uid://b63ph1d5arkpd" path="res://scripts/arena_grid.gd" id="10_fjqrf"]
+[ext_resource type="AudioStream" uid="uid://b2pvah7isemt2" path="res://audio/musica/musica_dia.mp3" id="11_eitev"]
 [ext_resource type="PackedScene" uid="uid://d0xltcs8rtn13" path="res://ui/hud_combate.tscn" id="11_tkqq5"]
 
 [node name="Fase1Dia" type="Node2D" unique_id=1106611371]
@@ -34,3 +35,8 @@ gerenciador_deck = NodePath("../GerenciadorDeck")
 spawner_ondas = NodePath("../SpawnerOndas")
 arena_grid = NodePath("../ArenaGrid")
 proxima_fase_caminho = "uid://d1ppu7hiqmtr8"
+
+[node name="musicaFundo" type="AudioStreamPlayer" parent="." unique_id=186129308]
+stream = ExtResource("11_eitev")
+volume_db = 0.065
+autoplay = true

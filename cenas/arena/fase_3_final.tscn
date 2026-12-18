@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://45gqp6dusccm" path="res://cenas/gatos/gato_siames.tscn" id="10_p1pw5"]
 [ext_resource type="PackedScene" uid="uid://dckxm6vld0di7" path="res://cenas/gatos/gato_gordinho.tscn" id="11_ae5nt"]
 [ext_resource type="PackedScene" uid="uid://d0xltcs8rtn13" path="res://ui/hud_combate.tscn" id="13_48w7d"]
+[ext_resource type="AudioStream" uid="uid://c1dafa2d06yah" path="res://audio/musica/musica_final.mp3" id="14_7pi1q"]
 
 [node name="Fase3Final" type="Node2D" unique_id=1106611371]
 
@@ -40,3 +41,8 @@ arena_grid = NodePath("../ArenaGrid")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1297386275]
 color = Color(1, 0.84705883, 0.69411767, 1)
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=638355060]
+stream = ExtResource("14_7pi1q")
+volume_db = 0.912
+autoplay = true
